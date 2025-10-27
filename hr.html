@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Directory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    #searchInput {
+      display: block;
+      margin: 20px auto;
+      padding: 10px;
+      width: 60%;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 80%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background-color: white;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Employee Directory</h2>
+  <input type="text" id="searchInput" placeholder="Search by Name or Department...">
+
+  <table id="employeeTable">
+    <thead>
+      <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Designation</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    // Predefined employee data
+    const employees = [
+      { id: 101, name: "Utkarsh Goel", department: "IT", designation: "Software Engineer" },
+      { id: 102, name: "Ananya Sharma", department: "HR", designation: "HR Manager" },
+      { id: 103, name: "Rahul Verma", department: "Finance", designation: "Accountant" },
+      { id: 104, name: "Priya Singh", department: "Marketing", designation: "Marketing Executive" },
+      { id: 105, name: "Rohit Mehta", department: "IT", designation: "Web Developer" }
+    ];
+
+    const tableBody = document.querySelector("#employeeTable tbody");
+
+    // Function to display table rows
+    function displayEmployees(data) {
+      tableBody.innerHTML = "";
+      data.forEach(emp => {
+        const row = `<tr>
+                      <td>${emp.id}</td>
+                      <td>${emp.name}</td>
+                      <td>${emp.department}</td>
+                      <td>${emp.designation}</td>
+                    </tr>`;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    // Initial display
+    displayEmployees(employees);
+
+    // Real-time search
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+      const searchValue = this.value.toLowerCase();
+      const filteredData = employees.filter(emp =>
+        emp.name.toLowerCase().includes(searchValue) ||
+        emp.department.toLowerCase().includes(searchValue)
+      );
+      displayEmployees(filteredData);
+    });
+  </script>
+
+</body>
+</html>
